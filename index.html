@@ -1,113 +1,513 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#fff1f4">
-<title>For Sakshi, with love — Harsh</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffe4ec">
+<title>For Sakshi ❤️</title>
+
 <style>
-:root{--rose:#bd607e;--deep:#763b55;--pink:#f6dce5;--cream:#fffaf3;--paper:#fffdf9;--ink:#5b4650;--gold:#c49a62;--shadow:0 18px 50px #8050641c}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;color:var(--ink);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 12% 5%,#fff 0,transparent 35%),radial-gradient(ellipse at 88% 30%,#f3e8f4 0,transparent 30%),linear-gradient(140deg,#fff8f3,#ffedf2 52%,#f6eff8);overflow-x:hidden}
-button{font:inherit;cursor:pointer}
-#petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
-.petal{position:absolute;top:-35px;color:#d98ba6;opacity:.7;animation:fall linear forwards}
-@keyframes fall{to{transform:translateY(110vh) rotate(440deg);opacity:0}}
-.cover{min-height:100svh;display:grid;place-items:center;text-align:center;padding:28px 20px;position:relative;isolation:isolate;overflow:hidden}
-.cover:before,.cover:after{content:"";position:absolute;width:min(85vw,580px);aspect-ratio:1;border:1px solid #c879963b;border-radius:50%;z-index:-1;animation:spin 35s linear infinite}
-.cover:after{width:min(70vw,470px);border-style:dashed;animation-direction:reverse;animation-duration:48s}
-@keyframes spin{to{transform:rotate(360deg)}}
-.cover-inner{max-width:620px;animation:rise 1.2s both}
-@keyframes rise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
-.flower{font-size:34px;color:var(--rose);animation:pulse 2.5s infinite}
-@keyframes pulse{50%{transform:scale(1.15)}}
-.eyebrow{font:10px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#a36b81}
-h1{font-size:clamp(55px,13vw,94px);font-weight:400;line-height:.98;color:var(--deep);margin:18px 0}
-h1 em{display:block;color:var(--rose);font-weight:400}
-.cover p{max-width:470px;margin:0 auto 28px;font-size:17px;line-height:1.8;color:#806b77}
-.btn{border:0;border-radius:40px;padding:15px 28px;color:white;background:linear-gradient(120deg,#9b4f6c,#d0809d);box-shadow:0 12px 28px #9b4f6c35;transition:.3s}
-.btn:hover{transform:translateY(-3px);box-shadow:0 17px 35px #9b4f6c45}
-.tiny{margin-top:18px;font:11px Arial,sans-serif;color:#a88796;letter-spacing:.08em}
-main{display:none;max-width:1000px;margin:auto;padding:22px 18px 85px}
-.ribbon{text-align:center;padding:13px;border-top:1px solid #d9b9c5;border-bottom:1px solid #d9b9c5;color:#98657b;font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
-.intro{text-align:center;padding:72px 10px 35px}
-h2{font-size:clamp(32px,7vw,49px);font-weight:400;color:var(--deep);margin:14px 0}
-.intro p{max-width:580px;margin:auto;font-size:17px;line-height:1.85;color:#806b77}
-.ornament{color:var(--rose);font-size:24px;margin-top:20px}
-.section{text-align:center;margin:30px 0 25px}
-.gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:17px;margin:30px 0 65px}
-.photo{grid-column:span 2;background:var(--paper);padding:9px 9px 16px;border:1px solid #fff;box-shadow:var(--shadow);transform:rotate(var(--tilt));transition:transform .5s,box-shadow .5s;opacity:0;translate:0 22px}
-.photo.visible{opacity:1;translate:0 0}
-.photo:nth-child(1),.photo:nth-child(4){grid-column:span 3}
-.photo:hover{transform:rotate(0) translateY(-7px) scale(1.015);box-shadow:0 24px 50px #80506430}
-.photo img{display:block;width:100%;height:270px;object-fit:cover}
-.photo figcaption{text-align:center;padding:13px 4px 2px;color:#98657b;font-size:15px;font-style:italic}
-.memory{background:#fff9f7d9;border:1px solid #fff;box-shadow:var(--shadow);border-radius:26px;padding:35px 22px;margin:65px 0;text-align:center;position:relative;overflow:hidden}
-.memory:before,.memory:after{content:"❀";position:absolute;color:#d99bb333;font-size:85px}
-.memory:before{top:0;left:10px}.memory:after{bottom:-15px;right:12px}
-.year{font-size:clamp(42px,10vw,68px);color:var(--rose);margin:12px 0}
-.memory p{max-width:660px;margin:12px auto;line-height:1.9;color:#806b77}
-.envelope-section{text-align:center;padding:45px 10px 10px}
-.envelope-section p{color:#8c7481}
-.envelope{position:relative;display:block;width:min(310px,86vw);height:195px;margin:30px auto 0;border:0;background:transparent;filter:drop-shadow(0 15px 17px #80506438);perspective:800px}
-.env-base{position:absolute;inset:25px 0 0;background:linear-gradient(135deg,#eab9c9,#c97997)}
-.env-base:before,.env-base:after{content:"";position:absolute;bottom:0;width:0;height:0;border-style:solid;border-width:0 155px 120px}
-.env-base:before{left:0;border-color:transparent transparent #bd6c89}
-.env-base:after{right:0;border-color:transparent transparent #f2ccd7}
-.flap{position:absolute;left:0;top:25px;width:0;height:0;border-left:155px solid transparent;border-right:155px solid transparent;border-top:112px solid #f5d6df;transform-origin:top;transition:transform .8s;z-index:3}
-.seal{position:absolute;z-index:4;top:94px;left:calc(50% - 19px);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#984d6a;color:#fff;box-shadow:0 3px 12px #763b5555;transition:.4s}
-.envelope.open .flap{transform:rotateX(180deg)}.envelope.open .seal{opacity:0;transform:scale(.4)}
-.letter{display:none;background:#fffdf9eF;border:1px solid #fff;box-shadow:var(--shadow);border-radius:22px;padding:clamp(24px,5vw,48px);margin:30px 0;line-height:2;font-size:16px;scroll-margin-top:20px}
-.letter.show{display:block;animation:letterIn .9s both}
-@keyframes letterIn{from{opacity:0;transform:translateY(24px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
-.letter h2{font-size:clamp(30px,6vw,43px);margin-top:0}
-.letter-text{white-space:pre-wrap;overflow-wrap:anywhere}
-.signature{text-align:right;color:var(--deep);font-style:italic;font-size:20px;margin-top:28px}
-.footer{text-align:center;color:#9a7888;padding:35px 8px;border-top:1px solid #d9b9c5;font-style:italic}
-.music{display:none;position:fixed;right:15px;bottom:15px;z-index:10;border:1px solid #e5c4d0;border-radius:30px;padding:12px 17px;background:#fffaf2eF;color:var(--deep);box-shadow:0 8px 24px #80506424}
-@media(max-width:620px){main{padding:15px 13px 70px}.intro{padding:55px 7px 28px}.gallery{gap:11px}.photo{grid-column:span 3}.photo:nth-child(1),.photo:nth-child(4){grid-column:span 3}.photo img{height:215px}.photo figcaption{font-size:13px}.memory{padding:30px 17px}.letter{font-size:15px;padding:24px 19px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+font-family:Georgia,serif;
+background:#fff1f5;
+color:#704054;
+overflow-x:hidden;
+}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #a63860;outline-offset:4px}
+
+.screen,.section{
+min-height:100svh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:40px 20px;
+position:relative;
+overflow:hidden;
+}
+
+#intro{
+flex-direction:column;
+background:radial-gradient(circle,#fffafa,#ffdce7 65%,#f6afc5);
+}
+
+h1{
+font-size:clamp(2.8rem,10vw,4.8rem);
+color:#a63860;
+text-shadow:0 4px 20px #d77a9c44;
+}
+h2{
+font-size:clamp(1.8rem,7vw,2.5rem);
+color:#a63860;
+margin-bottom:20px;
+}
+p{line-height:1.8}
+.sub{font-size:1.1rem;margin:20px 0 30px}
+
+.btn{
+border:0;
+border-radius:40px;
+padding:15px 28px;
+background:#ad4168;
+color:white;
+font-size:1rem;
+box-shadow:0 8px 22px #a6386033;
+transition:.3s;
+}
+.btn:active{transform:scale(.95)}
+.btn:disabled{opacity:.6}
+
+.reveal{
+opacity:0;
+transform:translateY(35px);
+transition:opacity 1s ease,transform 1s ease;
+}
+.reveal.show{
+opacity:1;
+transform:translateY(0);
+}
+
+/* Floating decorations */
+.heart{
+position:fixed;
+bottom:-40px;
+animation:floatUp linear infinite;
+pointer-events:none;
+z-index:0;
+opacity:.5;
+}
+@keyframes floatUp{
+0%{transform:translateY(0) rotate(0);opacity:0}
+15%{opacity:.7}
+100%{transform:translateY(-115vh) rotate(300deg);opacity:0}
+}
+.petal{
+position:fixed;
+top:-40px;
+animation:fall linear infinite;
+pointer-events:none;
+z-index:0;
+}
+@keyframes fall{
+to{transform:translateY(115vh) rotate(650deg)}
+}
+
+/* Envelope scene */
+#envelope{
+background:linear-gradient(145deg,#ffe6ed,#fff9fa);
+flex-direction:column;
+}
+
+.envelope-wrap{
+width:min(320px,88vw);
+margin:55px auto 30px;
+position:relative;
+}
+
+.env{
+width:100%;
+height:195px;
+position:relative;
+perspective:1000px;
+isolation:isolate;
+}
+
+.env-back{
+position:absolute;
+inset:0;
+background:#c65e83;
+border-radius:8px;
+z-index:0;
+}
+
+.env-letter{
+position:absolute;
+width:88%;
+height:165px;
+left:6%;
+top:14px;
+background:#fffdf6;
+border:1px solid #f2cbd6;
+border-radius:7px;
+box-shadow:0 5px 20px #70405420;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+gap:10px;
+z-index:1;
+transform:translateY(0);
+transition:transform 1s cubic-bezier(.2,.8,.2,1) .65s;
+}
+
+.env-letter span{font-size:2.5rem}
+.env-letter strong{font-size:1.1rem;color:#a63860}
+
+.env-front{
+position:absolute;
+inset:0;
+background:#dc82a0;
+clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);
+border-radius:8px;
+z-index:2;
+}
+
+.env-flap{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:115px;
+background:#b94e76;
+clip-path:polygon(0 0,100% 0,50% 100%);
+transform-origin:top center;
+transform:rotateX(0deg);
+transition:transform .7s ease;
+z-index:4;
+}
+
+.env.open .env-flap{
+transform:rotateX(180deg);
+z-index:0;
+}
+
+.env.open .env-letter{
+transform:translateY(-175px);
+z-index:5;
+}
+
+.env-shadow{
+position:absolute;
+width:90%;
+height:20px;
+left:5%;
+bottom:-15px;
+background:#a84c7022;
+filter:blur(12px);
+border-radius:50%;
+}
+
+.open-note{
+opacity:0;
+transform:translateY(12px);
+transition:opacity .6s ease,transform .6s ease;
+pointer-events:none;
+}
+.open-note.visible{
+opacity:1;
+transform:translateY(0);
+pointer-events:auto;
+}
+
+/* Content sections */
+.section{
+flex-direction:column;
+background:linear-gradient(150deg,#fff7f8,#ffe5ed);
+}
+
+.card{
+width:min(650px,100%);
+padding:30px 23px;
+background:#fffdf8;
+border:1px solid #f3c4d2;
+border-radius:22px;
+box-shadow:0 15px 45px #a6386015;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:13px;
+width:min(650px,100%);
+margin-top:25px;
+}
+
+.gallery img{
+width:100%;
+height:210px;
+object-fit:cover;
+border-radius:15px;
+box-shadow:0 8px 20px #9e456222;
+transition:transform .5s,box-shadow .5s;
+}
+
+.gallery img:hover{
+transform:scale(1.035);
+box-shadow:0 12px 25px #9e456244;
+}
+
+.gallery img:first-child{
+grid-column:span 2;
+height:280px;
+}
+
+.letter{
+text-align:left;
+white-space:pre-wrap;
+font-size:1rem;
+line-height:2;
+color:#654353;
+}
+
+.final{
+font-size:1.2rem;
+margin-top:25px;
+color:#a63860;
+}
+
+.footer{
+padding:25px;
+text-align:center;
+font-size:.85rem;
+color:#a36a80;
+}
+
+.music{
+position:fixed;
+right:17px;
+bottom:17px;
+z-index:10;
+border:0;
+border-radius:50%;
+width:52px;
+height:52px;
+background:#ad4168;
+color:white;
+font-size:22px;
+box-shadow:0 5px 18px #703b5044;
+}
+
+@media(max-width:430px){
+.gallery img{height:160px}
+.gallery img:first-child{height:215px}
+}
+
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
 </style>
 </head>
+
 <body>
-<div id="petals"></div>
-<section class="cover" id="cover"><div class="cover-inner">
-<div class="flower">❀</div><div class="eyebrow">A little page made with love</div>
-<h1>For my <em>Sakshi</em></h1>
-<p>Some memories, a few honest words, and a promise to keep trying to become better.</p>
-<button class="btn" id="begin">Open our little world ♡</button>
-<div class="tiny">Made by Harsh, just for you</div>
-</div></section>
-<main id="content">
-<div class="ribbon">A story of us · Harsh & Sakshi</div>
-<section class="intro"><div class="eyebrow">A little collection of memories</div><h2>Our little world</h2><p>Five years of memories, moments, and a story that means so much to me.</p><div class="ornament">✧ ♡ ✧</div></section>
-<section class="section"><div class="eyebrow">The moments I keep close</div><h2>A few moments I treasure</h2></section>
-<div class="gallery">
-<figure class="photo" style="--tilt:-1.4deg"><img src="photos/photo-1.jpg" alt="A memory together"><figcaption>One of my favourite smiles ♡</figcaption></figure>
-<figure class="photo" style="--tilt:1.4deg"><img src="photos/photo-2.jpg" alt="A memory together"><figcaption>Always a special moment</figcaption></figure>
-<figure class="photo" style="--tilt:-.6deg"><img src="photos/photo-3.jpg" alt="A memory together"><figcaption>Just us, and a memory to keep</figcaption></figure>
-<figure class="photo" style="--tilt:1.4deg"><img src="photos/photo-4.jpg" alt="A close moment together"><figcaption>Little things mean everything</figcaption></figure>
-<figure class="photo" style="--tilt:-1.4deg"><img src="photos/photo-5.jpg" alt="A memory together"><figcaption>More memories I hold close</figcaption></figure>
+
+<!-- INTRO -->
+<section class="screen" id="intro">
+<div class="reveal show">
+<p style="font-size:2rem;margin-bottom:15px">🌸 💗 🌸</p>
+<h1>For My Sakshi</h1>
+<p class="sub">A little world made only for you...</p>
+<p>Some feelings deserve more than words.</p>
+<button class="btn" style="margin-top:30px" onclick="goTo('envelope')">
+Enter our little world 💌
+</button>
 </div>
-<section class="memory"><div class="eyebrow">October 2026</div><div class="year">5 beautiful years</div>
-<p>We completed five years in October 2026. If you forgive me and choose to give us another chance, I hope we can enter 2027 together and begin our sixth year with more love, honesty, care and understanding.</p>
-<div class="ornament">♡</div></section>
-<section class="envelope-section"><div class="eyebrow">A letter from Harsh</div><h2>Something from my heart</h2><p>Tap the envelope whenever you're ready.</p>
-<button class="envelope" id="envelope" aria-label="Open Harsh's letter"><span class="env-base"></span><span class="flap"></span><span class="seal">♥</span></button></section>
-<article class="letter" id="letter"><h2>Hlo bby,</h2><p class="letter-text">Hlo bby Im so sorry for everything I have done pls forgive me just this once pls I will make sure to become a better person for u I owe my every mistake &amp; I genuinely mean my apology &amp; i will never gonna repeat anything tumhe ye dar h ki mai office jaunga aage jake aur bahar jaunga toh logo se milunga or udhr bhi m behak jaunga m kasam se mar skta hu but I will never repeat anything pls give me just one chance m better banunga tmhare liye bcz I love you alot and I can&#x27;t live without u pls forgive just this once I really have realised my every mistake or mjhe pehli hi khud tumhe sab batana chahiye tha khudse but sach m tumko khona nahi chahta tha tumko rok paun kisi bhi tarah se yahi sochke mene ye galti kari but mai wada karta hu aage se tumhe kbhi iss tarah preshaani nahi dunga tumhare liye pura ek better insaan banke dikhaunga mai tumhe nahi kahunga tum mjhe turant maaf kardo I respect your space and decision but atleast please mjhe bas meri galtiyan sudharne ka mauka dedo mat khatam kro ye rishta m tumhe kabhi pressurise ni krunga ki tum mujhe turant maaf kardo I genuinely mean everything I genuinely mean my apology and believe me I m nothing without you because I really really love you soo much and I will put efforts for you till my last breath ❤️🥹</p><p class="signature">With all my love,<br>Harsh ❤️</p></article>
-<div class="footer">No pressure. Take all the time you need. ♡</div>
-</main>
-<button class="music" id="music">♫ Play soft music</button>
+</section>
+
+<!-- ENVELOPE -->
+<section class="screen" id="envelope">
+<div class="reveal show">
+<h2>A letter from Harsh 💗</h2>
+<p>I have something from my heart to share with you.</p>
+
+<div class="envelope-wrap">
+<div class="env" id="env">
+<div class="env-back"></div>
+
+<div class="env-letter">
+<span>❤️</span>
+<strong>For Sakshi</strong>
+</div>
+
+<div class="env-front"></div>
+<div class="env-flap"></div>
+</div>
+<div class="env-shadow"></div>
+</div>
+
+<button class="btn" id="openBtn" onclick="openEnvelope()">
+Open my letter 💌
+</button>
+
+<div class="open-note" id="openNote">
+<p style="margin-top:15px">A little piece of my heart, for you. ❤️</p>
+<button class="btn" id="continueBtn" style="margin-top:20px" onclick="goTo('memories')">
+Continue to our memories 🌷
+</button>
+</div>
+</div>
+</section>
+
+<!-- MEMORIES -->
+<section class="section" id="memories">
+<div class="reveal">
+<h2>Our little memories 🌷</h2>
+<p>Five years of moments that will always mean something.</p>
+
+<div class="gallery">
+<img src="photos/photo-1.jpg" alt="Our memory 1">
+<img src="photos/photo-2.jpg" alt="Our memory 2">
+<img src="photos/photo-3.jpg" alt="Our memory 3">
+<img src="photos/photo-4.jpg" alt="Our memory 4">
+<img src="photos/photo-5.jpg" alt="Our memory 5">
+</div>
+
+<button class="btn" style="margin-top:30px" onclick="goTo('letter')">
+There's something I want to say ❤️
+</button>
+</div>
+</section>
+
+<!-- APOLOGY LETTER -->
+<section class="section" id="letter">
+<div class="card reveal">
+<p style="font-size:2rem;margin-bottom:15px">💌</p>
+<h2>I'm truly sorry, Sakshi</h2>
+
+<div class="letter">Hlo bby Im so sorry for everything I have done pls forgive me just this once pls I will make sure to become a better person for u I owe my every mistake & I genuinely mean my apology & i will never gonna repeat anything tumhe ye dar h ki mai office jaunga aage jake aur bahar jaunga toh logo se milunga or udhr bhi m behak jaunga m kasam se mar skta hu but I will never repeat anything pls give me just one chance m better banunga tmhare liye bcz I love you alot and I can't live without u pls forgive just this once I really have realised my every mistake or mjhe pehli hi khud tumhe sab batana chahiye tha khudse but sach m tumko khona nahi chahta tha tumko rok paun kisi bhi tarah se yahi sochke mene ye galti kari but mai wada karta hu aage se tumhe kbhi iss tarah preshaani nahi dunga tumhare liye pura ek better insaan banke dikhaunga mai tumhe nahi kahunga tum mjhe turant maaf kardo I respect your space and decision but atleast please mjhe bas meri galtiyan sudharne ka mauka dedo mat khatam kro ye rishta m tumhe kabhi pressurise ni krunga ki tum mujhe turant maaf kardo I genuinely mean everything I genuinely mean my apology and believe me I m nothing without you because I really really love you soo much and I will put efforts for you till my last breath ❤️🥹</div>
+
+<button class="btn" style="margin-top:25px" onclick="goTo('future')">
+One last thing... ❤️
+</button>
+</div>
+</section>
+
+<!-- FUTURE -->
+<section class="section" id="future">
+<div class="card reveal">
+<p style="font-size:2.5rem">🌹</p>
+<h2>Five years, and counting...</h2>
+<p>We completed five years in October. If we continue this journey together, 2027 will be the beginning of our sixth year.</p>
+<p style="margin-top:20px">I know words alone aren't enough. I want my actions to show you that I can do better.</p>
+<p class="final">You deserve love, honesty and consistent effort. ❤️</p>
+<p style="margin-top:30px">With love,<br><strong>Harsh ❤️</strong></p>
+</div>
+</section>
+
+<div class="footer">Made with love, for Sakshi 🌸</div>
+
+<button class="music" id="musicBtn" onclick="toggleMusic()" aria-label="Toggle music">♫</button>
+
 <script>
-const cover=document.getElementById('cover'),main=document.getElementById('content');
-const petals=document.getElementById('petals');
-function petal(){const p=document.createElement('span');p.className='petal';p.textContent=['✿','♡','❀','♥'][Math.floor(Math.random()*4)];p.style.left=Math.random()*100+'vw';p.style.fontSize=(12+Math.random()*17)+'px';p.style.animationDuration=(8+Math.random()*8)+'s';petals.appendChild(p);setTimeout(()=>p.remove(),17000)}
-document.getElementById('begin').addEventListener('click',()=>{cover.hidden=true;main.style.display='block';document.getElementById('music').style.display='block';window.scrollTo({top:0,behavior:'smooth'});for(let i=0;i<12;i++)setTimeout(petal,i*180);setInterval(petal,1100);});
-const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.photo').forEach((el,i)=>{el.style.transitionDelay=(i*.12)+'s';observer.observe(el)});
-document.getElementById('envelope').addEventListener('click',function(){this.classList.add('open');const letter=document.getElementById('letter');letter.classList.add('show');setTimeout(()=>letter.scrollIntoView({behavior:'smooth',block:'start'}),250)});
-let audio=null,playing=false,timer=null,n=0;const notes=[261.63,329.63,392,329.63,293.66,349.23,440,349.23,261.63,329.63,392,523.25,440,392,349.23,293.66];
-function playNote(){if(!playing||!audio)return;const t=audio.currentTime,o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=notes[n++%notes.length];g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.028,t+.1);g.gain.exponentialRampToValueAtTime(.0001,t+1.1);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+1.15);timer=setTimeout(playNote,650)}
-document.getElementById('music').addEventListener('click',async function(){if(!audio)audio=new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')await audio.resume();playing=!playing;if(playing){this.textContent='♫ Pause soft music';playNote()}else{clearTimeout(timer);this.textContent='♫ Play soft music'}});
+/* Smooth navigation */
+function goTo(id){
+document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+/* Envelope animation */
+let envelopeOpened=false;
+
+function openEnvelope(){
+if(envelopeOpened)return;
+envelopeOpened=true;
+
+const env=document.getElementById('env');
+const btn=document.getElementById('openBtn');
+const note=document.getElementById('openNote');
+
+env.classList.add('open');
+btn.disabled=true;
+btn.textContent='Opening your letter...';
+
+setTimeout(()=>{
+btn.style.display='none';
+note.classList.add('visible');
+},1900);
+}
+
+/* Scroll reveal */
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add('show');
+}
+});
+},{threshold:.12});
+
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+/* Floating hearts */
+for(let i=0;i<22;i++){
+const h=document.createElement('div');
+h.className='heart';
+h.textContent=['♥','♡','❤'][i%3];
+h.style.left=Math.random()*100+'%';
+h.style.fontSize=(14+Math.random()*23)+'px';
+h.style.animationDelay=Math.random()*10+'s';
+h.style.animationDuration=(7+Math.random()*8)+'s';
+document.body.appendChild(h);
+}
+
+/* Falling flowers */
+for(let i=0;i<15;i++){
+const p=document.createElement('div');
+p.className='petal';
+p.textContent=['🌸','🌷'][i%2];
+p.style.left=Math.random()*100+'%';
+p.style.animationDelay=Math.random()*10+'s';
+p.style.animationDuration=(8+Math.random()*8)+'s';
+document.body.appendChild(p);
+}
+
+/* Background melody - tap to start */
+let audioCtx=null;
+let musicTimer=null;
+let musicPlaying=false;
+let noteIndex=0;
+
+const melody=[261.63,329.63,392,329.63,293.66,349.23,440,392];
+
+function playNote(){
+if(!musicPlaying||!audioCtx)return;
+
+const osc=audioCtx.createOscillator();
+const gain=audioCtx.createGain();
+
+osc.type='sine';
+osc.frequency.value=melody[noteIndex%melody.length];
+
+gain.gain.setValueAtTime(.0001,audioCtx.currentTime);
+gain.gain.exponentialRampToValueAtTime(.035,audioCtx.currentTime+.08);
+gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.65);
+
+osc.connect(gain);
+gain.connect(audioCtx.destination);
+
+osc.start();
+osc.stop(audioCtx.currentTime+.7);
+
+noteIndex++;
+musicTimer=setTimeout(playNote,700);
+}
+
+async function toggleMusic(){
+const btn=document.getElementById('musicBtn');
+
+if(musicPlaying){
+musicPlaying=false;
+clearTimeout(musicTimer);
+if(audioCtx)await audioCtx.suspend();
+btn.textContent='♫';
+return;
+}
+
+try{
+if(!audioCtx){
+audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+}
+await audioCtx.resume();
+musicPlaying=true;
+btn.textContent='♪';
+playNote();
+}catch(error){
+btn.textContent='♫';
+musicPlaying=false;
+}
+}
 </script>
-</body></html>
+
+</body>
+</html> 
